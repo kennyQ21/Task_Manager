@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Fix critical login bug",
+    "due_date": "2025-11-28",
+    "estimated_hours": 3,
+    "importance": 9,
+    "dependencies": []
+  },
+  {
+    "title": "Write unit tests for auth module",
+    "due_date": "2025-12-01",
+    "estimated_hours": 5,
+    "importance": 7,
+    "dependencies": [1]
+  },
+  {
+    "title": "Update documentation",
+    "due_date": "2025-12-05",
+    "estimated_hours": 2,
+    "importance": 5,
+    "dependencies": []
+  },
+  {
+    "title": "Refactor database queries",
+    "due_date": "2025-12-10",
+    "estimated_hours": 8,
+    "importance": 6,
+    "dependencies": []
+  },
+  {
+    "title": "Design new dashboard UI",
+    "due_date": null,
+    "estimated_hours": 10,
+    "importance": 8,
+    "dependencies": []
+  },
+  {
+    "title": "Deploy to staging",
+    "due_date": "2025-12-02",
+    "estimated_hours": 1,
+    "importance": 8,
+    "dependencies": [1, 2]
+  },
+  {
+    "title": "Code review backlog",
+    "due_date": "2025-11-30",
+    "estimated_hours": 2,
+    "importance": 7,
+    "dependencies": []
+  }
+]

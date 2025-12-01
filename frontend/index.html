@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Smart Task Analyzer</h1>
+            <p class="subtitle">Intelligently prioritize your tasks based on multiple factors</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section card">
+                <h2>📝 Add Tasks</h2>
+                
+                <!-- Single Task Form -->
+                <div class="single-task-form">
+                    <h3>Add Individual Task</h3>
+                    <form id="taskForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="title">Task Title *</label>
+                                <input type="text" id="title" required placeholder="e.g., Fix login bug">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dueDate">Due Date</label>
+                                <input type="date" id="dueDate">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="estimatedHours">Estimated Hours</label>
+                                <input type="number" id="estimatedHours" min="0" placeholder="e.g., 3">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="importance">Importance (1-10) *</label>
+                                <div class="slider-container">
+                                    <input type="range" id="importance" min="1" max="10" value="5" required>
+                                    <span id="importanceValue">5</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dependencies">Dependencies (comma-separated IDs)</label>
+                                <input type="text" id="dependencies" placeholder="e.g., 1, 2, 3">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Add Task</button>
+                    </form>
+                </div>
+
+                <!-- Bulk Input -->
+                <div class="bulk-input">
+                    <h3>Or Paste JSON Array</h3>
+                    <textarea id="bulkInput" placeholder='[{"title": "Fix bug", "due_date": "2025-12-01", "estimated_hours": 3, "importance": 8, "dependencies": []}]'></textarea>
+                    <button id="loadBulkBtn" class="btn btn-secondary">Load from JSON</button>
+                </div>
+
+                <!-- Current Tasks List -->
+                <div class="current-tasks">
+                    <h3>Current Tasks (<span id="taskCount">0</span>)</h3>
+                    <div id="tasksList" class="tasks-list"></div>
+                    <button id="clearTasksBtn" class="btn btn-danger hidden">Clear All Tasks</button>
+                </div>
+
+                <!-- Strategy Selector and Analyze Button -->
+                <div class="analyze-section">
+                    <div class="form-group">
+                        <label for="strategy">Sorting Strategy</label>
+                        <select id="strategy">
+                            <option value="smart_balance">Smart Balance (Recommended)</option>
+                            <option value="fastest_wins">Fastest Wins (Low Effort First)</option>
+                            <option value="high_impact">High Impact (Importance First)</option>
+                            <option value="deadline_driven">Deadline Driven (Due Date First)</option>
+                        </select>
+                    </div>
+                    <div class="action-buttons">
+                        <button id="analyzeBtn" class="btn btn-primary btn-large">🚀 Analyze Tasks</button>
+                        <button id="suggestBtn" class="btn btn-success btn-large">💡 Get Top 3 Suggestions</button>
+                        <button id="matrixBtn" class="btn btn-info btn-large">📊 Eisenhower Matrix</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+            <section class="output-section card hidden" id="outputSection">
+                <div class="view-controls">
+                    <button id="listViewBtn" class="view-btn active">📋 List View</button>
+                    <button id="matrixViewBtn" class="view-btn">🎯 Matrix View</button>
+                </div>
+                
+                <h2 id="outputTitle">📊 Analysis Results</h2>
+                <div id="loadingIndicator" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Analyzing tasks...</p>
+                </div>
+                <div id="errorMessage" class="error-message hidden"></div>
+                <div id="resultsContainer"></div>
+                <div id="matrixContainer" class="hidden"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Built with ❤️ for intelligent task management</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
